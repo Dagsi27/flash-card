@@ -1,0 +1,17 @@
+/.env
+/.idea/
+/.vscode/
+
+/backend/vendor/
+/backend/var/
+/backend/.env.local
+/backend/.env.*.local
+/backend/.phpunit.cache/
+
+/frontend/.dart_tool/
+/frontend/.flutter-plugins
+/frontend/.flutter-plugins-dependencies
+/frontend/build/
+/frontend/.packages
+/frontend/android/.gradle/
+/frontend/android/local.properties

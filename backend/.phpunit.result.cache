@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"App\\Tests\\Feature\\FlashcardApiTest::testCategoryFlashcardsTxtImportAndStudyFlow":0.363,"App\\Tests\\Unit\\TxtFlashcardParserTest::testParsesMultipleCategoriesAndSeparators":0.001}}
