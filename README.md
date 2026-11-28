@@ -2,36 +2,19 @@
 
 A lightweight, **100% offline** flashcard learning app built with Flutter. All categories, flashcards, daily progress, and settings are stored directly on your device (`SharedPreferences`) — no backend server or user account required.
 
+## 📲 Download & Install on Your Phone (1 Click)
+
+Open this repository on your Android phone and tap the link below to download the ready-to-install `.apk` file:
+
+👉 **[Download `fiszki-simple.apk` (Direct Link)](https://github.com/Dagsi27/flash-card/raw/main/release/fiszki-simple.apk)**
+
+1. Tap the link above on your Android phone.
+2. Open the downloaded **`fiszki-simple.apk`** file and tap **Install** (allow *Install from unknown sources* if Android asks).
+3. Launch **Fiszki Simple** — it works completely offline!
+
+---
+
 ![App Preview](docs/preview.svg)
-
----
-
-## Install on Your Android Phone (No Server Needed)
-
-1. **Build the Android `.apk` package** (using Docker — no local Flutter SDK installation required):
-   ```bash
-   make apk
-   ```
-2. **Locate the generated installer file**:
-   ```text
-   build/app/outputs/flutter-apk/app-release.apk
-   ```
-3. **Install on your phone**:
-   - Transfer `app-release.apk` to your Android phone (via USB cable, Google Drive, Telegram, etc.).
-   - Tap the `.apk` file on your phone and select **Install** (allow *Install from unknown sources* if prompted).
-   - Done! The app works completely offline on your phone.
-
----
-
-## Preview in Browser (Docker + Nginx)
-
-If you want to preview or test the app on your computer in a browser:
-
-```bash
-make full-install
-```
-
-Then open **http://localhost:8080**.
 
 ---
 
@@ -48,7 +31,7 @@ Then open **http://localhost:8080**.
 ### 2. Add Cards or Import `.txt` (`Dodaj / TXT`)
 - **Categories**: Select an existing category from the dropdown or tap **`+ Nowa kategoria`** to create a new category on the fly.
 - **Manual Mode (`Wpisz ręcznie`)**: Enter the Question and Answer and tap **`Zapisz i dodaj kolejną`**.
-- **TXT Import Mode (`Wgraj plik .txt`)**: Pick a `.txt` file from your device (or paste content directly). Multiple categories and separators (`;` or ` - `) are recognized automatically:
+- **TXT Import Mode (`Wgraj plik .txt`)**: Pick a `.txt` file from your phone (or paste content directly). Multiple categories and separators (`;` or ` - `) are recognized automatically:
   ```txt
   # Temat: Niemiecki A1
   Guten Morgen ; Dzień dobry
@@ -65,11 +48,19 @@ Then open **http://localhost:8080**.
 
 ---
 
-## Makefile Commands
+## Development & Browser Preview (Computer)
+
+If you want to preview the app on your computer in a browser or rebuild the `.apk`:
+
+```bash
+make full-install
+```
+
+Then open **http://localhost:8080**.
 
 | Command | Description |
 | :--- | :--- |
-| `make apk` | Build standalone Android installer (`build/app/outputs/flutter-apk/app-release.apk`) |
+| `make apk` | Rebuild `release/fiszki-simple.apk` |
 | `make full-install` | Build Flutter Web app and start Nginx on `http://localhost:8080` |
 | `make build` | Rebuild Flutter Web (`build/web`) |
 | `make up` / `make down` | Start / stop the Nginx preview container |

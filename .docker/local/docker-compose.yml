@@ -19,6 +19,8 @@ services:
     volumes:
       - ../../:/app
       - flutter_pub_cache:/root/.pub-cache
+      - gradle_cache:/root/.gradle
 
 volumes:
   flutter_pub_cache:
+  gradle_cache:
