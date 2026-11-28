@@ -2,20 +2,21 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/models.dart';
-import '../services/api_client.dart';
+import '../services/local_storage_service.dart';
 
-final apiClientProvider = Provider<ApiClient>((ref) => ApiClient());
+final localStorageProvider =
+    Provider<LocalStorageService>((ref) => LocalStorageService());
 
 final appControllerProvider = ChangeNotifierProvider<AppController>((ref) {
-  final controller = AppController(ref.watch(apiClientProvider));
+  final controller = AppController(ref.watch(localStorageProvider));
   controller.loadInitialData();
   return controller;
 });
 
 class AppController extends ChangeNotifier {
-  final ApiClient _api;
+  final LocalStorageService _storage;
 
-  AppController(this._api);
+  AppController(this._storage);
 
   bool isLoading = true;
   String? errorMessage;
@@ -41,11 +42,12 @@ class AppController extends ChangeNotifier {
     notifyListeners();
 
     try {
+      await _storage.ensureSeeded();
       final results = await Future.wait([
-        _api.fetchCategories(),
-        _api.fetchFlashcards(),
-        _api.fetchTodayStudy(),
-        _api.fetchSettings(),
+        _storage.fetchCategories(),
+        _storage.fetchFlashcards(),
+        _storage.fetchTodayStudy(),
+        _storage.fetchSettings(),
       ]);
 
       categories = results[0] as List<CategoryItem>;
@@ -59,7 +61,7 @@ class AppController extends ChangeNotifier {
 
       _rebuildStudyDeck(resetIndex: true);
     } catch (e) {
-      errorMessage = 'Nie udało się pobrać danych z serwera.';
+      errorMessage = 'Nie udało się odczytać danych lokalnych.';
     } finally {
       isLoading = false;
       notifyListeners();
@@ -120,17 +122,13 @@ class AppController extends ChangeNotifier {
     } else {
       currentStudyIndex = 0;
     }
+    studyStatus = await _storage.markCardLearned();
     notifyListeners();
-
-    try {
-      studyStatus = await _api.markCardLearned();
-      notifyListeners();
-    } catch (_) {}
   }
 
   Future<CategoryItem> createCategory(String name) async {
-    final created = await _api.createCategory(name.trim());
-    categories = await _api.fetchCategories();
+    final created = await _storage.createCategory(name.trim());
+    categories = await _storage.fetchCategories();
     notifyListeners();
     return categories.firstWhere(
       (c) => c.id == created.id,
@@ -143,7 +141,7 @@ class AppController extends ChangeNotifier {
     required String question,
     required String answer,
   }) async {
-    final created = await _api.createFlashcard(
+    final created = await _storage.createFlashcard(
       categoryId: categoryId,
       question: question,
       answer: answer,
@@ -159,7 +157,7 @@ class AppController extends ChangeNotifier {
     required String question,
     required String answer,
   }) async {
-    await _api.updateFlashcard(
+    await _storage.updateFlashcard(
       id: id,
       categoryId: categoryId,
       question: question,
@@ -169,7 +167,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> removeFlashcard(int id) async {
-    await _api.deleteFlashcard(id);
+    await _storage.deleteFlashcard(id);
     recentlyAdded = recentlyAdded.where((c) => c.id != id).toList();
     await _refreshCardsAndCategories();
   }
@@ -179,7 +177,7 @@ class AppController extends ChangeNotifier {
     int? defaultCategoryId,
     String? defaultCategoryName,
   }) async {
-    final imported = await _api.importTxt(
+    final imported = await _storage.importTxt(
       content: content,
       defaultCategoryId: defaultCategoryId,
       defaultCategoryName: defaultCategoryName,
@@ -199,14 +197,7 @@ class AppController extends ChangeNotifier {
       reminderEnabled: reminderEnabled,
       reminderTime: reminderTime,
     );
-    settings = next;
-    studyStatus = StudyStatus(
-      learnedCount: studyStatus.learnedCount,
-      dailyGoal: next.dailyGoal,
-    );
-    notifyListeners();
-
-    settings = await _api.updateSettings(next);
+    settings = await _storage.updateSettings(next);
     studyStatus = StudyStatus(
       learnedCount: studyStatus.learnedCount,
       dailyGoal: settings.dailyGoal,
@@ -216,8 +207,8 @@ class AppController extends ChangeNotifier {
 
   Future<void> _refreshCardsAndCategories() async {
     final results = await Future.wait([
-      _api.fetchCategories(),
-      _api.fetchFlashcards(),
+      _storage.fetchCategories(),
+      _storage.fetchFlashcards(),
     ]);
     categories = results[0] as List<CategoryItem>;
     allFlashcards = results[1] as List<FlashcardItem>;

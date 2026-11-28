@@ -1,5 +1,5 @@
 name: flashcards_app
-description: Fiszki Simple - aplikacja do nauki fiszek z integracją TXT.
+description: Fiszki Simple - aplikacja do nauki fiszek z integracją TXT (100% lokalna).
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^2.6.1
-  dio: ^5.7.0
+  shared_preferences: ^2.3.3
   file_picker: ^8.1.4
   google_fonts: ^6.2.1
 

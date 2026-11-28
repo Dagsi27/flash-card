@@ -1,5 +1,0 @@
-doctrine_migrations:
-    migrations_paths:
-        'Database\Migrations': '%kernel.project_dir%/database/Migrations'
-    enable_profiler: false
-    transactional: false

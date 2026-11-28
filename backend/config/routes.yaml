@@ -1,3 +1,0 @@
-http_controllers:
-    resource: ../src/Http/Controller/
-    type: attribute

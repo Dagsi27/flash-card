@@ -1,24 +1,32 @@
-# Fiszki Simple (Flutter + Symfony 8 + Docker + Nginx)
+# Fiszki Simple (100% Flutter – Telefon & Web)
 
-Aplikacja do nauki fiszek z integracją plików `.txt`, wyborem i tworzeniem kategorii, celem dziennym oraz edycją zestawów — bez kont użytkowników.
+Samodzielna aplikacja Flutter do nauki fiszek z integracją plików `.txt`, wyborem i tworzeniem kategorii, celem dziennym oraz edycją zestawów — działa całkowicie lokalnie na urządzeniu (offline, bez serwera i bez kont użytkowników).
 
-## Szybki start
+## Uruchomienie podglądu Web (Docker + Nginx)
 
 ```bash
 make full-install
 ```
 
-Po zakończeniu aplikacja jest dostępna pod adresem:
-- **http://localhost:8080** (lub port z `.env` `NGINX_PORT`)
+Aplikacja będzie dostępna pod adresem **http://localhost:8080**.
 
-## Najważniejsze komendy `Makefile`
+## Budowanie instalatora `.apk` na telefon (Android)
 
-- `make help` – lista dostępnych komend
-- `make up` / `make down` / `make restart` – zarządzanie kontenerami Docker (`app`, `nginx`, `db`)
-- `make flutter-build` – buduje aplikację Flutter Web do `frontend/build/web` (serwowaną przez Nginx)
-- `make migrate` / `make fixtures` / `make db-reset` – migracje i przykładowe fiszki w MariaDB
-- `make test` – testy PHPUnit (unit + API)
-- `make flutter-test` – testy Fluttera
+```bash
+make apk
+```
+
+Po zbudowaniu gotowy plik instalacyjny na telefon znajduje się w:
+`build/app/outputs/flutter-apk/app-release.apk`
+
+## Komendy `Makefile`
+
+- `make help` – lista komend
+- `make full-install` – buduje wersję Web i uruchamia Nginx
+- `make build` – buduje wersję Web (`build/web`)
+- `make apk` – buduje plik `.apk` do zainstalowania bezpośrednio na telefonie
+- `make up` / `make down` / `make restart` – zarządzanie kontenerem Nginx
+- `make test` – uruchamia testy Fluttera
 
 ## Format pliku `.txt`
 
