@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="100%" height="100%" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="680" rx="24" fill="#F4F4F1"/>
+
+  <!-- ================= SCREEN 1: STUDY ================= -->
+  <g transform="translate(35, 30)" filter="url(#shadow)">
+    <rect width="320" height="620" rx="28" fill="#FBFBFA" stroke="#C3C7C2" stroke-width="1.5"/>
+
+    <!-- Header -->
+    <rect x="20" y="18" width="32" height="32" rx="10" fill="#234B36"/>
+    <text x="36" y="40" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">F</text>
+    <text x="62" y="32" fill="#1E201E" font-size="15" font-weight="700">Fiszki Simple</text>
+    <text x="62" y="47" fill="#575C57" font-size="11">Czysta, spokojna nauka</text>
+    <rect x="224" y="21" width="76" height="26" rx="13" fill="#E8F0EB"/>
+    <text x="262" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">🔥 Cel: 6/10</text>
+    <line x1="0" y1="62" x2="320" y2="62" stroke="#E4E4DD"/>
+
+    <!-- Category Bar -->
+    <rect x="20" y="76" width="88" height="28" rx="14" fill="#234B36"/>
+    <text x="64" y="94" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="600">Wszystkie (10)</text>
+    <rect x="114" y="76" width="102" height="28" rx="14" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="165" y="94" text-anchor="middle" fill="#1E201E" font-size="11" font-weight="600">Angielski B2 (4)</text>
+    <rect x="222" y="76" width="78" height="28" rx="14" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="261" y="94" text-anchor="middle" fill="#1E201E" font-size="11" font-weight="600">Historia (3)</text>
+
+    <!-- Deck status + progress -->
+    <rect x="20" y="118" width="114" height="22" rx="11" fill="#E4E4DD"/>
+    <text x="77" y="133" text-anchor="middle" fill="#1E201E" font-size="10.5" font-weight="600">Temat: Angielski B2</text>
+    <text x="142" y="133" fill="#575C57" font-size="11">Karta 6 z 10</text>
+    <rect x="20" y="148" width="280" height="6" rx="3" fill="#F4F4F1"/>
+    <rect x="20" y="148" width="168" height="6" rx="3" fill="#234B36"/>
+
+    <!-- 3D Flashcard -->
+    <g filter="url(#cardShadow)">
+      <rect x="20" y="172" width="280" height="310" rx="20" fill="#FBFBFA" stroke="#C3C7C2"/>
+      <text x="42" y="202" fill="#575C57" font-size="11" font-weight="700" letter-spacing="1">PYTANIE</text>
+      <text x="160" y="315" text-anchor="middle" fill="#1E201E" font-size="17" font-weight="700">Co oznacza zwrot</text>
+      <text x="160" y="340" text-anchor="middle" fill="#1E201E" font-size="17" font-weight="700">"Hit the nail on the head"?</text>
+      <line x1="40" y1="436" x2="280" y2="436" stroke="#E4E4DD"/>
+      <text x="160" y="460" text-anchor="middle" fill="#575C57" font-size="11.5">↻ Dotknij, aby sprawdzić odpowiedź</text>
+    </g>
+
+    <!-- Action Buttons -->
+    <rect x="20" y="502" width="134" height="44" rx="12" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <text x="87" y="528" text-anchor="middle" fill="#1E201E" font-size="12.5" font-weight="600">↺ Jeszcze raz</text>
+    <rect x="166" y="502" width="134" height="44" rx="12" fill="#234B36"/>
+    <text x="233" y="528" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="600">✓ Już pamiętam</text>
+
+    <!-- Bottom Nav -->
+    <line x1="0" y1="564" x2="320" y2="564" stroke="#E4E4DD"/>
+    <rect x="38" y="572" width="44" height="24" rx="12" fill="#E8F0EB"/>
+    <text x="60" y="610" text-anchor="middle" fill="#234B36" font-size="10.5" font-weight="700">Fiszki</text>
+    <text x="160" y="610" text-anchor="middle" fill="#575C57" font-size="10.5">Dodaj / TXT</text>
+    <text x="260" y="610" text-anchor="middle" fill="#575C57" font-size="10.5">Ustawienia</text>
+  </g>
+
+  <!-- ================= SCREEN 2: ADD / TXT ================= -->
+  <g transform="translate(400, 30)" filter="url(#shadow)">
+    <rect width="320" height="620" rx="28" fill="#FBFBFA" stroke="#C3C7C2" stroke-width="1.5"/>
+
+    <!-- Header -->
+    <rect x="20" y="18" width="32" height="32" rx="10" fill="#234B36"/>
+    <text x="36" y="40" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">F</text>
+    <text x="62" y="32" fill="#1E201E" font-size="15" font-weight="700">Nowe Fiszki</text>
+    <text x="62" y="47" fill="#575C57" font-size="11">Wprowadź ręcznie lub wgraj plik</text>
+    <rect x="224" y="21" width="76" height="26" rx="13" fill="#E8F0EB"/>
+    <text x="262" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">🔥 Cel: 6/10</text>
+    <line x1="0" y1="62" x2="320" y2="62" stroke="#E4E4DD"/>
+
+    <!-- Segmented Switch -->
+    <rect x="20" y="76" width="280" height="38" rx="10" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <rect x="24" y="80" width="136" height="30" rx="8" fill="#FBFBFA"/>
+    <text x="92" y="99" text-anchor="middle" fill="#234B36" font-size="12" font-weight="700">Wpisz ręcznie</text>
+    <text x="230" y="99" text-anchor="middle" fill="#575C57" font-size="12" font-weight="600">Wgraj plik .txt</text>
+
+    <!-- Category Dropdown + New Category -->
+    <text x="20" y="136" fill="#1E201E" font-size="12" font-weight="600">Temat / Kategoria</text>
+    <text x="300" y="136" text-anchor="end" fill="#234B36" font-size="11.5" font-weight="700">+ Nowa kategoria</text>
+    <rect x="20" y="144" width="280" height="42" rx="10" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="34" y="169" fill="#1E201E" font-size="13">Angielski B2 (4)</text>
+    <text x="284" y="169" text-anchor="end" fill="#575C57" font-size="13">▾</text>
+
+    <!-- Question Input -->
+    <text x="20" y="208" fill="#1E201E" font-size="12" font-weight="600">Pytanie (Przód fiszki)</text>
+    <rect x="20" y="216" width="280" height="68" rx="10" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="34" y="242" fill="#575C57" font-size="12">Wpisz pytanie, słówko lub pojęcie...</text>
+
+    <!-- Answer Input -->
+    <text x="20" y="306" fill="#1E201E" font-size="12" font-weight="600">Odpowiedź (Tył fiszki)</text>
+    <rect x="20" y="314" width="280" height="68" rx="10" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="34" y="340" fill="#575C57" font-size="12">Wpisz definicję lub tłumaczenie...</text>
+
+    <!-- Save Button -->
+    <rect x="20" y="398" width="280" height="44" rx="12" fill="#234B36"/>
+    <text x="160" y="425" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600">+ Zapisz i dodaj kolejną</text>
+
+    <!-- Recently added -->
+    <text x="20" y="468" fill="#1E201E" font-size="13" font-weight="700">Ostatnio dodane (3)</text>
+    <rect x="20" y="480" width="280" height="54" rx="10" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="34" y="502" fill="#1E201E" font-size="12" font-weight="600">Piece of cake</text>
+    <text x="34" y="520" fill="#575C57" font-size="11">Angielski B2 • Coś dziecinnie łatwego</text>
+    <text x="284" y="512" text-anchor="end" fill="#2E7D32" font-size="14" font-weight="700">✓</text>
+
+    <!-- Bottom Nav -->
+    <line x1="0" y1="564" x2="320" y2="564" stroke="#E4E4DD"/>
+    <text x="60" y="610" text-anchor="middle" fill="#575C57" font-size="10.5">Fiszki</text>
+    <rect x="138" y="572" width="44" height="24" rx="12" fill="#E8F0EB"/>
+    <text x="160" y="610" text-anchor="middle" fill="#234B36" font-size="10.5" font-weight="700">Dodaj / TXT</text>
+    <text x="260" y="610" text-anchor="middle" fill="#575C57" font-size="10.5">Ustawienia</text>
+  </g>
+
+  <!-- ================= SCREEN 3: SETTINGS ================= -->
+  <g transform="translate(765, 30)" filter="url(#shadow)">
+    <rect width="320" height="620" rx="28" fill="#FBFBFA" stroke="#C3C7C2" stroke-width="1.5"/>
+
+    <!-- Header -->
+    <rect x="20" y="18" width="32" height="32" rx="10" fill="#234B36"/>
+    <text x="36" y="40" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">F</text>
+    <text x="62" y="32" fill="#1E201E" font-size="15" font-weight="700">Ustawienia</text>
+    <text x="62" y="47" fill="#575C57" font-size="11">Cel, przypomnienia i edycja</text>
+    <rect x="224" y="21" width="76" height="26" rx="13" fill="#E8F0EB"/>
+    <text x="262" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">🔥 Cel: 6/10</text>
+    <line x1="0" y1="62" x2="320" y2="62" stroke="#E4E4DD"/>
+
+    <!-- Daily Goal Card -->
+    <rect x="20" y="76" width="280" height="106" rx="16" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="36" y="100" fill="#1E201E" font-size="13.5" font-weight="700">Twój cel dzienny</text>
+    <text x="36" y="116" fill="#575C57" font-size="11">Liczba fiszek każdego dnia</text>
+    <rect x="226" y="86" width="60" height="24" rx="6" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <text x="256" y="102" text-anchor="middle" fill="#234B36" font-size="11.5" font-weight="700">10 fiszek</text>
+
+    <rect x="32" y="134" width="58" height="32" rx="8" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <text x="61" y="154" text-anchor="middle" fill="#1E201E" font-size="10.5" font-weight="600">5 / dzień</text>
+    <rect x="98" y="134" width="58" height="32" rx="8" fill="#234B36"/>
+    <text x="127" y="154" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">10 / dzień</text>
+    <rect x="164" y="134" width="58" height="32" rx="8" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <text x="193" y="154" text-anchor="middle" fill="#1E201E" font-size="10.5" font-weight="600">15 / dzień</text>
+    <rect x="230" y="134" width="58" height="32" rx="8" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <text x="259" y="154" text-anchor="middle" fill="#1E201E" font-size="10.5" font-weight="600">20 / dzień</text>
+
+    <!-- Daily Reminder Card -->
+    <rect x="20" y="196" width="280" height="106" rx="16" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="36" y="220" fill="#1E201E" font-size="13.5" font-weight="700">Codzienne przypomnienie</text>
+    <text x="36" y="236" fill="#575C57" font-size="11">Aktywne codziennie o 08:00</text>
+    <rect x="246" y="212" width="40" height="22" rx="11" fill="#234B36"/>
+    <circle cx="275" cy="223" r="8" fill="#FFFFFF"/>
+    <line x1="34" y1="250" x2="286" y2="250" stroke="#E4E4DD"/>
+    <text x="36" y="276" fill="#1E201E" font-size="12" font-weight="600">Godzina przypomnienia</text>
+    <rect x="224" y="258" width="62" height="28" rx="8" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <text x="255" y="276" text-anchor="middle" fill="#1E201E" font-size="12" font-weight="700">08:00</text>
+
+    <!-- Manage & Edit Flashcards -->
+    <text x="20" y="328" fill="#1E201E" font-size="13.5" font-weight="700">Zarządzaj i edytuj fiszki</text>
+    <text x="300" y="328" text-anchor="end" fill="#575C57" font-size="11">Łącznie 10</text>
+
+    <rect x="20" y="340" width="88" height="28" rx="14" fill="#234B36"/>
+    <text x="64" y="358" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="600">Wszystkie (10)</text>
+    <rect x="114" y="340" width="98" height="28" rx="14" fill="#F4F4F1" stroke="#C3C7C2"/>
+    <text x="163" y="358" text-anchor="middle" fill="#1E201E" font-size="10.5" font-weight="600">Angielski B2 (4)</text>
+
+    <!-- Editable Flashcard Row 1 -->
+    <rect x="20" y="380" width="280" height="76" rx="14" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <rect x="32" y="390" width="68" height="18" rx="5" fill="#E8F0EB"/>
+    <text x="66" y="403" text-anchor="middle" fill="#153324" font-size="9.5" font-weight="700">Angielski B2</text>
+    <text x="32" y="424" fill="#1E201E" font-size="12" font-weight="700">Hit the nail on the head</text>
+    <text x="32" y="442" fill="#575C57" font-size="11">Trafić w samo sedno sprawy</text>
+    <rect x="214" y="404" width="54" height="28" rx="8" fill="#E8F0EB"/>
+    <text x="241" y="422" text-anchor="middle" fill="#234B36" font-size="11" font-weight="700">Edytuj</text>
+    <text x="284" y="423" text-anchor="middle" fill="#D32F2F" font-size="14">🗑</text>
+
+    <!-- Editable Flashcard Row 2 -->
+    <rect x="20" y="466" width="280" height="76" rx="14" fill="#FBFBFA" stroke="#C3C7C2"/>
+    <rect x="32" y="476" width="54" height="18" rx="5" fill="#E8F0EB"/>
+    <text x="59" y="489" text-anchor="middle" fill="#153324" font-size="9.5" font-weight="700">Historia</text>
+    <text x="32" y="510" fill="#1E201E" font-size="12" font-weight="700">Bitwa pod Grunwaldem</text>
+    <text x="32" y="528" fill="#575C57" font-size="11">15 lipca 1410 roku</text>
+    <rect x="214" y="490" width="54" height="28" rx="8" fill="#E8F0EB"/>
+    <text x="241" y="508" text-anchor="middle" fill="#234B36" font-size="11" font-weight="700">Edytuj</text>
+    <text x="284" y="509" text-anchor="middle" fill="#D32F2F" font-size="14">🗑</text>
+
+    <!-- Bottom Nav -->
+    <line x1="0" y1="564" x2="320" y2="564" stroke="#E4E4DD"/>
+    <text x="60" y="610" text-anchor="middle" fill="#575C57" font-size="10.5">Fiszki</text>
+    <text x="160" y="610" text-anchor="middle" fill="#575C57" font-size="10.5">Dodaj / TXT</text>
+    <rect x="238" y="572" width="44" height="24" rx="12" fill="#E8F0EB"/>
+    <text x="260" y="610" text-anchor="middle" fill="#234B36" font-size="10.5" font-weight="700">Ustawienia</text>
+  </g>
+</svg>
