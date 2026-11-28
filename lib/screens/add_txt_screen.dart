@@ -6,8 +6,14 @@ import '../models/models.dart';
 import '../services/txt_preview_parser.dart';
 import '../state/app_controller.dart';
 import '../theme/app_theme.dart';
-import '../widgets/app_header.dart';
-import '../widgets/category_dialog.dart';
+import '../widgets/add_txt/category_selector_field.dart';
+import '../widgets/add_txt/labeled_text_field.dart';
+import '../widgets/add_txt/mode_segmented_switch.dart';
+import '../widgets/add_txt/recently_added_list.dart';
+import '../widgets/add_txt/txt_dropzone_card.dart';
+import '../widgets/add_txt/txt_format_helper_card.dart';
+import '../widgets/common/app_header.dart';
+import '../widgets/common/category_dialog.dart';
 
 class AddTxtScreen extends ConsumerStatefulWidget {
   const AddTxtScreen({super.key});
@@ -39,9 +45,8 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
       return;
     }
     try {
-      final created = await ref
-          .read(appControllerProvider)
-          .createCategory(name);
+      final created =
+          await ref.read(appControllerProvider).createCategory(name);
       if (mounted) {
         setState(() {
           _selectedCategoryId = created.id;
@@ -122,7 +127,9 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
     if (content.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Wybierz plik .txt lub wklej zawartość do zaimportowania.'),
+          content: Text(
+            'Wybierz plik .txt lub wklej zawartość do zaimportowania.',
+          ),
         ),
       );
       return;
@@ -167,9 +174,8 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
         ? _selectedCategoryId
         : (categories.isNotEmpty ? categories.first.id : null);
 
-    final selectedCategory = categories
-        .where((c) => c.id == effectiveCategoryId)
-        .firstOrNull;
+    final selectedCategory =
+        categories.where((c) => c.id == effectiveCategoryId).firstOrNull;
 
     final previewCards = TxtPreviewParser.parse(
       _txtContentController.text,
@@ -193,23 +199,25 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _SegmentedModeSwitch(
+                      ModeSegmentedSwitch(
                         isManualMode: _isManualMode,
-                        onChanged: (manual) => setState(() => _isManualMode = manual),
+                        onChanged: (manual) =>
+                            setState(() => _isManualMode = manual),
                       ),
                       const SizedBox(height: 20),
-                      _CategoryDropdownField(
+                      CategorySelectorField(
                         label: _isManualMode
                             ? 'Temat / Kategoria'
                             : 'Domyślna kategoria (gdy brak # Temat w pliku)',
                         categories: categories,
                         selectedCategoryId: effectiveCategoryId,
-                        onChanged: (value) => setState(() => _selectedCategoryId = value),
+                        onChanged: (value) =>
+                            setState(() => _selectedCategoryId = value),
                         onCreateNew: _handleCreateCategory,
                       ),
                       const SizedBox(height: 16),
                       if (_isManualMode) ...[
-                        _LabeledInput(
+                        LabeledTextField(
                           label: 'Pytanie (Przód fiszki)',
                           requiredLabel: 'Wymagane',
                           controller: _questionController,
@@ -217,11 +225,12 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
                           maxLines: 3,
                         ),
                         const SizedBox(height: 16),
-                        _LabeledInput(
+                        LabeledTextField(
                           label: 'Odpowiedź (Tył fiszki)',
                           requiredLabel: 'Wymagane',
                           controller: _answerController,
-                          hintText: 'Wpisz definicję, tłumaczenie lub wyjaśnienie...',
+                          hintText:
+                              'Wpisz definicję, tłumaczenie lub wyjaśnienie...',
                           maxLines: 3,
                         ),
                         const SizedBox(height: 20),
@@ -241,64 +250,12 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
                           label: const Text('Zapisz i dodaj kolejną'),
                         ),
                       ] else ...[
-                        InkWell(
-                          borderRadius: BorderRadius.circular(20),
-                          onTap: _pickTxtFile,
-                          child: Container(
-                            padding: const EdgeInsets.all(24),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceContainerLow.withValues(alpha: 0.7),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: AppColors.outlineVariant,
-                                width: 1.5,
-                              ),
-                            ),
-                            child: Column(
-                              children: [
-                                Container(
-                                  width: 56,
-                                  height: 56,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.primaryContainer,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    Icons.cloud_upload_outlined,
-                                    size: 30,
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  _selectedFileName ?? 'Wybierz plik .txt',
-                                  style: Theme.of(context).textTheme.headlineSmall,
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  'Aplikacja automatycznie rozpozna Temat, Pytania i Odpowiedzi.',
-                                  textAlign: TextAlign.center,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                                const SizedBox(height: 14),
-                                OutlinedButton(
-                                  style: OutlinedButton.styleFrom(
-                                    backgroundColor: AppColors.surface,
-                                    foregroundColor: AppColors.onSurface,
-                                    side: const BorderSide(color: AppColors.outlineVariant),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
-                                  onPressed: _pickTxtFile,
-                                  child: const Text('Przeglądaj pliki'),
-                                ),
-                              ],
-                            ),
-                          ),
+                        TxtDropzoneCard(
+                          selectedFileName: _selectedFileName,
+                          onPickFile: _pickTxtFile,
                         ),
                         const SizedBox(height: 14),
-                        _LabeledInput(
+                        LabeledTextField(
                           label: 'Zawartość TXT (możesz też wkleić lub edytować)',
                           requiredLabel: 'Rozpoznano: ${previewCards.length}',
                           controller: _txtContentController,
@@ -308,69 +265,7 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
                           onChanged: (_) => setState(() {}),
                         ),
                         const SizedBox(height: 14),
-                        Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: AppColors.primaryContainer.withValues(alpha: 0.4),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: AppColors.primary.withValues(alpha: 0.2),
-                            ),
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.info_outline_rounded,
-                                    size: 18,
-                                    color: AppColors.primary,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Prosty format pliku TXT',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelMedium
-                                        ?.copyWith(color: AppColors.primary),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'Możesz oddzielać pytania od odpowiedzi średnikiem lub myślnikiem:',
-                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color: AppColors.onSurface,
-                                    ),
-                              ),
-                              const SizedBox(height: 8),
-                              Container(
-                                width: double.infinity,
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: AppColors.surface,
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: AppColors.outlineVariant.withValues(alpha: 0.4),
-                                  ),
-                                ),
-                                child: const Text(
-                                  '# Temat: Niemiecki A1\n'
-                                  'Guten Morgen ; Dzień dobry\n'
-                                  'Danke schön ; Dziękuję bardzo\n'
-                                  'Auf Wiedersehen ; Do widzenia',
-                                  style: TextStyle(
-                                    fontFamily: 'monospace',
-                                    fontSize: 12.5,
-                                    height: 1.45,
-                                    color: AppColors.onSurface,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                        const TxtFormatHelperCard(),
                         const SizedBox(height: 18),
                         FilledButton.icon(
                           style: FilledButton.styleFrom(
@@ -389,300 +284,14 @@ class _AddTxtScreenState extends ConsumerState<AddTxtScreen> {
                         ),
                       ],
                       const SizedBox(height: 24),
-                      Container(
-                        padding: const EdgeInsets.only(top: 16),
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              color: AppColors.outlineVariant.withValues(alpha: 0.3),
-                            ),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Ostatnio dodane (${ctrl.recentlyAdded.length})',
-                                  style: Theme.of(context).textTheme.headlineSmall,
-                                ),
-                                if (selectedCategory != null)
-                                  Text(
-                                    'Zestaw: ${selectedCategory.name}',
-                                    style: Theme.of(context).textTheme.bodySmall,
-                                  ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            for (final card in ctrl.recentlyAdded) ...[
-                              Container(
-                                margin: const EdgeInsets.only(bottom: 8),
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  color: AppColors.surfaceContainerLow,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: AppColors.outlineVariant.withValues(alpha: 0.4),
-                                  ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            card.question,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: Theme.of(context).textTheme.labelMedium,
-                                          ),
-                                          const SizedBox(height: 2),
-                                          Text(
-                                            '${card.categoryName} • ${card.answer}',
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: Theme.of(context).textTheme.bodySmall,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const Icon(
-                                      Icons.check_rounded,
-                                      size: 18,
-                                      color: AppColors.success,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
+                      RecentlyAddedList(
+                        cards: ctrl.recentlyAdded,
+                        selectedCategoryName: selectedCategory?.name,
                       ),
                     ],
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SegmentedModeSwitch extends StatelessWidget {
-  final bool isManualMode;
-  final ValueChanged<bool> onChanged;
-
-  const _SegmentedModeSwitch({
-    required this.isManualMode,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.4),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _SegmentButton(
-              label: 'Wpisz ręcznie',
-              active: isManualMode,
-              onTap: () => onChanged(true),
-            ),
-          ),
-          Expanded(
-            child: _SegmentButton(
-              label: 'Wgraj plik .txt',
-              active: !isManualMode,
-              onTap: () => onChanged(false),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SegmentButton extends StatelessWidget {
-  final String label;
-  final bool active;
-  final VoidCallback onTap;
-
-  const _SegmentButton({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(vertical: 9),
-        decoration: BoxDecoration(
-          color: active ? AppColors.surface : Colors.transparent,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: active
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1),
-                  ),
-                ]
-              : null,
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: active ? AppColors.primary : AppColors.outline,
-              ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CategoryDropdownField extends StatelessWidget {
-  final String label;
-  final List<CategoryItem> categories;
-  final int? selectedCategoryId;
-  final ValueChanged<int?> onChanged;
-  final VoidCallback onCreateNew;
-
-  const _CategoryDropdownField({
-    required this.label,
-    required this.categories,
-    required this.selectedCategoryId,
-    required this.onChanged,
-    required this.onCreateNew,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.labelMedium,
-              ),
-            ),
-            TextButton.icon(
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              onPressed: onCreateNew,
-              icon: const Icon(Icons.add_circle_outline_rounded, size: 16),
-              label: const Text('+ Nowa kategoria'),
-            ),
-          ],
-        ),
-        const SizedBox(height: 6),
-        DropdownButtonFormField<int>(
-          value: selectedCategoryId,
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: AppColors.surfaceContainerLow,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 13,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.outlineVariant),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.outlineVariant),
-            ),
-          ),
-          items: [
-            for (final category in categories)
-              DropdownMenuItem<int>(
-                value: category.id,
-                child: Text('${category.name} (${category.flashcardCount})'),
-              ),
-          ],
-          onChanged: onChanged,
-        ),
-      ],
-    );
-  }
-}
-
-class _LabeledInput extends StatelessWidget {
-  final String label;
-  final String requiredLabel;
-  final TextEditingController controller;
-  final String hintText;
-  final int maxLines;
-  final ValueChanged<String>? onChanged;
-
-  const _LabeledInput({
-    required this.label,
-    required this.requiredLabel,
-    required this.controller,
-    required this.hintText,
-    required this.maxLines,
-    this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label, style: Theme.of(context).textTheme.labelMedium),
-            Text(requiredLabel, style: Theme.of(context).textTheme.bodySmall),
-          ],
-        ),
-        const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          maxLines: maxLines,
-          onChanged: onChanged,
-          decoration: InputDecoration(
-            hintText: hintText,
-            filled: true,
-            fillColor: AppColors.surfaceContainerLow,
-            contentPadding: const EdgeInsets.all(14),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.outlineVariant),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.outlineVariant),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: AppColors.primary, width: 2),
             ),
           ),
         ),
