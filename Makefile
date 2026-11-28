@@ -25,7 +25,7 @@ get: ## Installs Flutter dependencies
 	$(FLUTTER_RUN) "flutter pub get && chown -R $(HOST_OWNER) /app"
 
 build: ## Builds Flutter web app into build/web
-	$(FLUTTER_RUN) "flutter pub get && flutter build web --release && chown -R $(HOST_OWNER) /app"
+	$(FLUTTER_RUN) "flutter pub get && flutter build web --release --pwa-strategy=none && chown -R $(HOST_OWNER) /app"
 
 apk: ## Builds standalone Android APK into build/app/outputs/flutter-apk/app-release.apk
 	$(FLUTTER_RUN) "flutter pub get && flutter build apk --release && chown -R $(HOST_OWNER) /app"
