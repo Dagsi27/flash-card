@@ -1,0 +1,5 @@
+docs/** linguist-documentation
+android/** linguist-vendored
+web/** linguist-vendored
+release/** linguist-generated
+*.dart linguist-detectable=true
