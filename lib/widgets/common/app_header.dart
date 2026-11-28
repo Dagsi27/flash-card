@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../models/models.dart';
-import '../theme/app_theme.dart';
+import '../../models/models.dart';
+import '../../theme/app_theme.dart';
 
 class AppHeader extends StatelessWidget {
   final String title;
