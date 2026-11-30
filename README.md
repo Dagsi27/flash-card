@@ -1,4 +1,4 @@
-# Fiszki Simple — Standalone Flutter Flashcards App
+# Fiszki — Standalone Flutter Flashcards App
 
 A lightweight, **100% offline** flashcard learning app built with Flutter. All categories, flashcards, daily progress, and settings are stored directly on your device (`SharedPreferences`) — no backend server or user account required.
 
@@ -10,7 +10,7 @@ Open this repository on your Android phone and tap the link below to download th
 
 1. Tap the link above on your Android phone.
 2. Open the downloaded **`fiszki-simple.apk`** file and tap **Install** (allow *Install from unknown sources* if Android asks).
-3. Launch **Fiszki Simple** — it works completely offline!
+3. Launch **Fiszki** — it works completely offline!
 
 ---
 

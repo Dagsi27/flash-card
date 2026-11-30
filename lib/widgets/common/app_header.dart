@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../models/models.dart';
 import '../../theme/app_theme.dart';
 
@@ -39,18 +38,15 @@ class AppHeader extends StatelessWidget {
                   Container(
                     width: 32,
                     height: 32,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      'F',
-                      style: GoogleFonts.alata(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.onPrimary,
-                      ),
+                    child: Image.asset(
+                      'assets/images/fish_white.png',
+                      fit: BoxFit.contain,
                     ),
                   ),
                   const SizedBox(width: 10),

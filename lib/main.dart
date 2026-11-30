@@ -16,7 +16,7 @@ class FlashcardsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Fiszki Simple',
+      title: 'Fiszki',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: const MainShell(),

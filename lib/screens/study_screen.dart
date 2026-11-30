@@ -68,7 +68,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen>
     return Column(
       children: [
         AppHeader(
-          title: 'Fiszki Simple',
+          title: 'Fiszki',
           subtitle: 'Czysta, spokojna nauka',
           studyStatus: ctrl.studyStatus,
         ),

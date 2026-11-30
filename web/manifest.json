@@ -1,11 +1,11 @@
 {
-    "name": "flashcards_app",
-    "short_name": "flashcards_app",
+    "name": "Fiszki",
+    "short_name": "Fiszki",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FBFBFA",
+    "theme_color": "#234B36",
+    "description": "Fiszki - aplikacja do nauki fiszek.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
