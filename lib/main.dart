@@ -44,6 +44,38 @@ class _MainShellState extends ConsumerState<MainShell> {
   Widget build(BuildContext context) {
     final ctrl = ref.watch(appControllerProvider);
 
+    ref.listen<AppController>(appControllerProvider, (_, next) {
+      final msg = next.pendingInAppReminder;
+      if (msg != null && mounted) {
+        next.clearPendingInAppReminder();
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              backgroundColor: AppColors.primary,
+              behavior: SnackBarBehavior.floating,
+              duration: const Duration(seconds: 6),
+              content: Row(
+                children: [
+                  const Icon(
+                    Icons.notifications_active_rounded,
+                    color: AppColors.onPrimary,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      msg,
+                      style: const TextStyle(color: AppColors.onPrimary),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+      }
+    });
+
     return Scaffold(
       body: SafeArea(
         child: ctrl.isLoading

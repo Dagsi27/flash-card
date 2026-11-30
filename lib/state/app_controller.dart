@@ -3,23 +3,41 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/models.dart';
 import '../services/local_storage_service.dart';
+import '../services/reminder_notification_service.dart';
 
 final localStorageProvider =
     Provider<LocalStorageService>((ref) => LocalStorageService());
 
+final reminderNotificationProvider =
+    Provider<ReminderNotificationService>((ref) {
+  final service = ReminderNotificationService();
+  ref.onDispose(service.dispose);
+  return service;
+});
+
 final appControllerProvider = ChangeNotifierProvider<AppController>((ref) {
-  final controller = AppController(ref.watch(localStorageProvider));
+  final controller = AppController(
+    ref.watch(localStorageProvider),
+    ref.watch(reminderNotificationProvider),
+  );
   controller.loadInitialData();
   return controller;
 });
 
 class AppController extends ChangeNotifier {
   final LocalStorageService _storage;
+  final ReminderNotificationService _reminders;
 
-  AppController(this._storage);
+  AppController(this._storage, this._reminders) {
+    _reminders.onInAppReminder = (title, body) {
+      pendingInAppReminder = '$title — $body';
+      notifyListeners();
+    };
+  }
 
   bool isLoading = true;
   String? errorMessage;
+  String? pendingInAppReminder;
 
   List<CategoryItem> categories = [];
   List<FlashcardItem> allFlashcards = [];
@@ -54,6 +72,11 @@ class AppController extends ChangeNotifier {
       allFlashcards = results[1] as List<FlashcardItem>;
       studyStatus = results[2] as StudyStatus;
       settings = results[3] as AppSettingsData;
+
+      _reminders.syncSettings(
+        settings,
+        requestPermission: settings.reminderEnabled,
+      );
 
       if (recentlyAdded.isEmpty) {
         recentlyAdded = allFlashcards.take(3).toList();
@@ -202,6 +225,22 @@ class AppController extends ChangeNotifier {
       learnedCount: studyStatus.learnedCount,
       dailyGoal: settings.dailyGoal,
     );
+    _reminders.syncSettings(
+      settings,
+      requestPermission: reminderEnabled == true || reminderTime != null,
+    );
+    notifyListeners();
+  }
+
+  Future<void> sendTestReminder() async {
+    await _reminders.triggerNotification();
+  }
+
+  void clearPendingInAppReminder() {
+    if (pendingInAppReminder == null) {
+      return;
+    }
+    pendingInAppReminder = null;
     notifyListeners();
   }
 

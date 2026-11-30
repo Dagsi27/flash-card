@@ -128,6 +128,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         onToggle: _toggleReminder,
                         onPickTime: () =>
                             _pickReminderTime(settings.reminderTime),
+                        onTestNotification: () =>
+                            ref.read(appControllerProvider).sendTestReminder(),
                       ),
                       const SizedBox(height: 24),
                       Row(

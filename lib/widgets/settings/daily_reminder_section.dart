@@ -6,6 +6,7 @@ class DailyReminderSection extends StatelessWidget {
   final String reminderTime;
   final ValueChanged<bool> onToggle;
   final VoidCallback onPickTime;
+  final VoidCallback onTestNotification;
 
   const DailyReminderSection({
     super.key,
@@ -13,6 +14,7 @@ class DailyReminderSection extends StatelessWidget {
     required this.reminderTime,
     required this.onToggle,
     required this.onPickTime,
+    required this.onTestNotification,
   });
 
   @override
@@ -107,6 +109,19 @@ class DailyReminderSection extends StatelessWidget {
           Text(
             'Kliknij godzinę, aby zmienić porę przypomnienia (domyślnie 08:00).',
             style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              ),
+              onPressed: onTestNotification,
+              icon: const Icon(Icons.notifications_none_rounded, size: 18),
+              label: const Text('Wyślij testowe powiadomienie teraz'),
+            ),
           ),
         ],
       ),
