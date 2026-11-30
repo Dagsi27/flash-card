@@ -19,8 +19,10 @@
     <path d="M 24.5 29 C 26.8 31.8 29 34 31.5 36.2 C 36.8 40.2 42.8 39.2 47.5 34 C 42.8 28.8 36.8 27.8 31.5 31.8 C 29 34 26.8 36.2 24.5 39" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="miter"/>
     <text x="62" y="32" fill="#1E201E" font-size="15" font-weight="700">Fiszki</text>
     <text x="62" y="47" fill="#575C57" font-size="11">Czysta, spokojna nauka</text>
-    <rect x="224" y="21" width="76" height="26" rx="13" fill="#E8F0EB"/>
-    <text x="262" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">🔥 Cel: 6/10</text>
+    <rect x="184" y="21" width="38" height="26" rx="13" fill="#FDF3E7"/>
+    <text x="203" y="38" text-anchor="middle" fill="#E29334" font-size="11" font-weight="700">🔥 3</text>
+    <rect x="226" y="21" width="74" height="26" rx="13" fill="#E8F0EB"/>
+    <text x="263" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">⚑ Cel: 6/10</text>
     <line x1="0" y1="62" x2="320" y2="62" stroke="#E4E4DD"/>
 
     <!-- Category Bar -->
@@ -71,8 +73,10 @@
     <path d="M 24.5 29 C 26.8 31.8 29 34 31.5 36.2 C 36.8 40.2 42.8 39.2 47.5 34 C 42.8 28.8 36.8 27.8 31.5 31.8 C 29 34 26.8 36.2 24.5 39" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="miter"/>
     <text x="62" y="32" fill="#1E201E" font-size="15" font-weight="700">Nowe Fiszki</text>
     <text x="62" y="47" fill="#575C57" font-size="11">Wprowadź ręcznie lub wgraj plik</text>
-    <rect x="224" y="21" width="76" height="26" rx="13" fill="#E8F0EB"/>
-    <text x="262" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">🔥 Cel: 6/10</text>
+    <rect x="184" y="21" width="38" height="26" rx="13" fill="#FDF3E7"/>
+    <text x="203" y="38" text-anchor="middle" fill="#E29334" font-size="11" font-weight="700">🔥 3</text>
+    <rect x="226" y="21" width="74" height="26" rx="13" fill="#E8F0EB"/>
+    <text x="263" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">⚑ Cel: 6/10</text>
     <line x1="0" y1="62" x2="320" y2="62" stroke="#E4E4DD"/>
 
     <!-- Segmented Switch -->
@@ -83,7 +87,7 @@
 
     <!-- Category Dropdown + New Category -->
     <text x="20" y="136" fill="#1E201E" font-size="12" font-weight="600">Temat / Kategoria</text>
-    <text x="300" y="136" text-anchor="end" fill="#234B36" font-size="11.5" font-weight="700">+ Nowa kategoria</text>
+    <text x="300" y="136" text-anchor="end" fill="#234B36" font-size="11.5" font-weight="700">⊕ Nowa kategoria</text>
     <rect x="20" y="144" width="280" height="42" rx="10" fill="#F4F4F1" stroke="#C3C7C2"/>
     <text x="34" y="169" fill="#1E201E" font-size="13">Angielski B2 (4)</text>
     <text x="284" y="169" text-anchor="end" fill="#575C57" font-size="13">▾</text>
@@ -126,8 +130,10 @@
     <path d="M 24.5 29 C 26.8 31.8 29 34 31.5 36.2 C 36.8 40.2 42.8 39.2 47.5 34 C 42.8 28.8 36.8 27.8 31.5 31.8 C 29 34 26.8 36.2 24.5 39" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="miter"/>
     <text x="62" y="32" fill="#1E201E" font-size="15" font-weight="700">Ustawienia</text>
     <text x="62" y="47" fill="#575C57" font-size="11">Cel, przypomnienia i edycja</text>
-    <rect x="224" y="21" width="76" height="26" rx="13" fill="#E8F0EB"/>
-    <text x="262" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">🔥 Cel: 6/10</text>
+    <rect x="184" y="21" width="38" height="26" rx="13" fill="#FDF3E7"/>
+    <text x="203" y="38" text-anchor="middle" fill="#E29334" font-size="11" font-weight="700">🔥 3</text>
+    <rect x="226" y="21" width="74" height="26" rx="13" fill="#E8F0EB"/>
+    <text x="263" y="38" text-anchor="middle" fill="#153324" font-size="11" font-weight="700">⚑ Cel: 6/10</text>
     <line x1="0" y1="62" x2="320" y2="62" stroke="#E4E4DD"/>
 
     <!-- Daily Goal Card -->
