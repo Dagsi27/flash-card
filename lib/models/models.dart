@@ -69,10 +69,12 @@ class FlashcardItem {
 class StudyStatus {
   final int learnedCount;
   final int dailyGoal;
+  final int streakCount;
 
   const StudyStatus({
     required this.learnedCount,
     required this.dailyGoal,
+    this.streakCount = 0,
   });
 }
 

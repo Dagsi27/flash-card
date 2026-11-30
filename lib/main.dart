@@ -5,6 +5,7 @@ import 'screens/settings_screen.dart';
 import 'screens/study_screen.dart';
 import 'state/app_controller.dart';
 import 'theme/app_theme.dart';
+import 'widgets/common/goal_celebration_overlay.dart';
 
 void main() {
   runApp(const ProviderScope(child: FlashcardsApp()));
@@ -80,9 +81,14 @@ class _MainShellState extends ConsumerState<MainShell> {
       body: SafeArea(
         child: ctrl.isLoading
             ? const Center(child: CircularProgressIndicator())
-            : IndexedStack(
-                index: _selectedIndex,
-                children: _screens,
+            : GoalCelebrationOverlay(
+                triggerToken: ctrl.goalCelebrationToken,
+                streakCount: ctrl.studyStatus.streakCount,
+                dailyGoal: ctrl.studyStatus.dailyGoal,
+                child: IndexedStack(
+                  index: _selectedIndex,
+                  children: _screens,
+                ),
               ),
       ),
       bottomNavigationBar: Container(

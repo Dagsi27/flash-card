@@ -38,6 +38,7 @@ class AppController extends ChangeNotifier {
   bool isLoading = true;
   String? errorMessage;
   String? pendingInAppReminder;
+  int goalCelebrationToken = 0;
 
   List<CategoryItem> categories = [];
   List<FlashcardItem> allFlashcards = [];
@@ -140,12 +141,17 @@ class AppController extends ChangeNotifier {
     if (studyDeck.isEmpty) {
       return;
     }
+    final wasGoalReached = studyStatus.learnedCount >= studyStatus.dailyGoal;
     if (currentStudyIndex < studyDeck.length - 1) {
       currentStudyIndex++;
     } else {
       currentStudyIndex = 0;
     }
     studyStatus = await _storage.markCardLearned();
+    final isGoalReachedNow = studyStatus.learnedCount >= studyStatus.dailyGoal;
+    if (!wasGoalReached && isGoalReachedNow) {
+      goalCelebrationToken++;
+    }
     notifyListeners();
   }
 
@@ -225,16 +231,18 @@ class AppController extends ChangeNotifier {
     bool? reminderEnabled,
     String? reminderTime,
   }) async {
+    final wasGoalReached = studyStatus.learnedCount >= studyStatus.dailyGoal;
     final next = settings.copyWith(
       dailyGoal: dailyGoal,
       reminderEnabled: reminderEnabled,
       reminderTime: reminderTime,
     );
     settings = await _storage.updateSettings(next);
-    studyStatus = StudyStatus(
-      learnedCount: studyStatus.learnedCount,
-      dailyGoal: settings.dailyGoal,
-    );
+    studyStatus = await _storage.fetchTodayStudy();
+    final isGoalReachedNow = studyStatus.learnedCount >= studyStatus.dailyGoal;
+    if (!wasGoalReached && isGoalReachedNow) {
+      goalCelebrationToken++;
+    }
     _reminders.syncSettings(
       settings,
       requestPermission: reminderEnabled == true || reminderTime != null,

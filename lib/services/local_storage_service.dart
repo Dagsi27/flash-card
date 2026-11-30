@@ -9,6 +9,8 @@ class LocalStorageService {
   static const _settingsKey = 'fc_settings_v1';
   static const _studyDayKey = 'fc_study_day_v1';
   static const _studyCountKey = 'fc_study_count_v1';
+  static const _streakCountKey = 'fc_streak_count_v1';
+  static const _streakLastGoalDayKey = 'fc_streak_last_goal_day_v1';
 
   Future<SharedPreferences> get _prefs => SharedPreferences.getInstance();
 
@@ -332,22 +334,58 @@ class LocalStorageService {
     final prefs = await _prefs;
     final settings = await fetchSettings();
     final today = _todayIso();
+    final yesterday = _yesterdayIso();
     final storedDay = prefs.getString(_studyDayKey);
     final count = storedDay == today ? (prefs.getInt(_studyCountKey) ?? 0) : 0;
-    return StudyStatus(learnedCount: count, dailyGoal: settings.dailyGoal);
+
+    final lastGoalDay = prefs.getString(_streakLastGoalDayKey);
+    var streak = prefs.getInt(_streakCountKey) ?? 0;
+    if (lastGoalDay != today && lastGoalDay != yesterday) {
+      streak = 0;
+    }
+
+    if (count >= settings.dailyGoal && lastGoalDay != today) {
+      streak = lastGoalDay == yesterday ? streak + 1 : 1;
+      await prefs.setString(_streakLastGoalDayKey, today);
+      await prefs.setInt(_streakCountKey, streak);
+    }
+
+    return StudyStatus(
+      learnedCount: count,
+      dailyGoal: settings.dailyGoal,
+      streakCount: streak,
+    );
   }
 
   Future<StudyStatus> markCardLearned() async {
     final prefs = await _prefs;
     final settings = await fetchSettings();
     final today = _todayIso();
+    final yesterday = _yesterdayIso();
     final storedDay = prefs.getString(_studyDayKey);
     final nextCount =
         (storedDay == today ? (prefs.getInt(_studyCountKey) ?? 0) : 0) + 1;
 
     await prefs.setString(_studyDayKey, today);
     await prefs.setInt(_studyCountKey, nextCount);
-    return StudyStatus(learnedCount: nextCount, dailyGoal: settings.dailyGoal);
+
+    final lastGoalDay = prefs.getString(_streakLastGoalDayKey);
+    var streak = prefs.getInt(_streakCountKey) ?? 0;
+    if (lastGoalDay != today && lastGoalDay != yesterday) {
+      streak = 0;
+    }
+
+    if (nextCount >= settings.dailyGoal && lastGoalDay != today) {
+      streak = lastGoalDay == yesterday ? streak + 1 : 1;
+      await prefs.setString(_streakLastGoalDayKey, today);
+      await prefs.setInt(_streakCountKey, streak);
+    }
+
+    return StudyStatus(
+      learnedCount: nextCount,
+      dailyGoal: settings.dailyGoal,
+      streakCount: streak,
+    );
   }
 
   Future<void> _saveCategories(List<CategoryItem> categories) async {
@@ -369,5 +407,10 @@ class LocalStorageService {
   String _todayIso() {
     final now = DateTime.now();
     return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
+
+  String _yesterdayIso() {
+    final yesterday = DateTime.now().subtract(const Duration(days: 1));
+    return '${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}';
   }
 }
