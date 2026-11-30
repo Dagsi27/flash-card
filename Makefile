@@ -27,9 +27,9 @@ get: ## Installs Flutter dependencies
 build: ## Builds Flutter web app into build/web
 	$(FLUTTER_RUN) "flutter pub get && flutter build web --release --pwa-strategy=none && chown -R $(HOST_OWNER) /app"
 
-apk: ## Builds standalone Android APK into release/fiszki-simple.apk
-	$(FLUTTER_RUN) "flutter pub get && flutter build apk --release --split-per-abi && mkdir -p release && cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk release/fiszki-simple.apk && chown -R $(HOST_OWNER) /app"
-	@echo "Gotowy plik APK: release/fiszki-simple.apk"
+apk: ## Builds standalone Android APK into release/fiszki.apk
+	$(FLUTTER_RUN) "flutter pub get && flutter build apk --release --split-per-abi && mkdir -p release && cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk release/fiszki.apk && chown -R $(HOST_OWNER) /app"
+	@echo "Gotowy plik APK: release/fiszki.apk"
 
 test: ## Runs Flutter tests
 	$(FLUTTER_RUN) "flutter pub get && flutter test; status=\$$?; chown -R $(HOST_OWNER) /app; exit \$$status"

@@ -1,7 +1,7 @@
 name: flashcards_app
 description: Fiszki - aplikacja do nauki fiszek z integracją TXT (100% lokalna).
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.5.0

@@ -6,10 +6,10 @@ A lightweight, **100% offline** flashcard learning app built with Flutter. All c
 
 Open this repository on your Android phone and tap the link below to download the ready-to-install `.apk` file:
 
-👉 **[Download `fiszki-simple.apk` (Direct Link)](https://github.com/Dagsi27/flash-card/raw/main/release/fiszki-simple.apk)**
+👉 **[Download `fiszki.apk` (Direct Link)](https://github.com/Dagsi27/flash-card/raw/main/release/fiszki.apk)**
 
 1. Tap the link above on your Android phone.
-2. Open the downloaded **`fiszki-simple.apk`** file and tap **Install** (allow *Install from unknown sources* if Android asks).
+2. Open the downloaded **`fiszki.apk`** file and tap **Install** (allow *Install from unknown sources* if Android asks).
 3. Launch **Fiszki** — on first launch the app asks for notification permission so daily study reminders can fire automatically!
 
 ---
@@ -72,7 +72,7 @@ Then open **http://localhost:8080**.
 
 | Command | Description |
 | :--- | :--- |
-| `make apk` | Rebuild `release/fiszki-simple.apk` |
+| `make apk` | Rebuild `release/fiszki.apk` |
 | `make full-install` | Build Flutter Web app and start Nginx on `http://localhost:8080` |
 | `make build` | Rebuild Flutter Web (`build/web`) |
 | `make up` / `make down` | Start / stop the Nginx preview container |
