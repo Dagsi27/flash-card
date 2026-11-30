@@ -41,7 +41,7 @@ class CategorySelectorField extends StatelessWidget {
               ),
               onPressed: onCreateNew,
               icon: const Icon(Icons.add_circle_outline_rounded, size: 16),
-              label: const Text('+ Nowa kategoria'),
+              label: const Text('Nowa kategoria'),
             ),
           ],
         ),

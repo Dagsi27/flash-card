@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/models.dart';
 import '../state/app_controller.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common/app_header.dart';
 import '../widgets/common/category_chip.dart';
 import '../widgets/settings/daily_goal_section.dart';
 import '../widgets/settings/daily_reminder_section.dart';
+import '../widgets/settings/delete_category_dialog.dart';
 import '../widgets/settings/delete_flashcard_dialog.dart';
 import '../widgets/settings/edit_flashcard_dialog.dart';
 import '../widgets/settings/flashcard_list_item.dart';
@@ -90,14 +92,30 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _handleDeleteCategory(CategoryItem category) async {
+    final confirmed = await showDeleteCategoryDialog(context, category);
+    if (confirmed) {
+      await ref.read(appControllerProvider).removeCategory(category.id);
+      if (mounted) {
+        setState(() => _filterCategoryId = null);
+      }
+      _showToast('Usunięto kategorię „${category.name}”.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final ctrl = ref.watch(appControllerProvider);
     final settings = ctrl.settings;
-    final filteredCards = _filterCategoryId == null
+    final selectedCategory = _filterCategoryId == null
+        ? null
+        : ctrl.categories
+            .where((c) => c.id == _filterCategoryId)
+            .firstOrNull;
+    final filteredCards = selectedCategory == null
         ? ctrl.allFlashcards
         : ctrl.allFlashcards
-            .where((c) => c.categoryId == _filterCategoryId)
+            .where((c) => c.categoryId == selectedCategory.id)
             .toList();
 
     return Column(
@@ -159,12 +177,87 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           for (final cat in ctrl.categories)
                             CategoryChip(
                               label: '${cat.name} (${cat.flashcardCount})',
-                              selected: _filterCategoryId == cat.id,
+                              selected: selectedCategory?.id == cat.id,
                               onTap: () =>
                                   setState(() => _filterCategoryId = cat.id),
                             ),
                         ],
                       ),
+                      if (selectedCategory != null) ...[
+                        const SizedBox(height: 12),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: AppColors.outlineVariant.withValues(
+                                alpha: 0.6,
+                              ),
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 32,
+                                height: 32,
+                                decoration: BoxDecoration(
+                                  color: AppColors.primaryContainer,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: const Icon(
+                                  Icons.folder_outlined,
+                                  size: 18,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      selectedCategory.name,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium,
+                                    ),
+                                    Text(
+                                      'Liczba fiszek: ${selectedCategory.flashcardCount}',
+                                      style:
+                                          Theme.of(context).textTheme.bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              TextButton.icon(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.error,
+                                  backgroundColor:
+                                      AppColors.error.withValues(alpha: 0.1),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                onPressed: () =>
+                                    _handleDeleteCategory(selectedCategory),
+                                icon: const Icon(
+                                  Icons.delete_outline_rounded,
+                                  size: 16,
+                                ),
+                                label: const Text('Usuń kategorię'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 14),
                       for (final card in filteredCards)
                         FlashcardListItem(

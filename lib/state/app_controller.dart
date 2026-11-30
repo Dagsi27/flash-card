@@ -195,6 +195,16 @@ class AppController extends ChangeNotifier {
     await _refreshCardsAndCategories();
   }
 
+  Future<void> removeCategory(int categoryId) async {
+    await _storage.deleteCategory(categoryId);
+    recentlyAdded =
+        recentlyAdded.where((c) => c.categoryId != categoryId).toList();
+    if (selectedStudyCategoryId == categoryId) {
+      selectedStudyCategoryId = null;
+    }
+    await _refreshCardsAndCategories();
+  }
+
   Future<int> importTxtContent({
     required String content,
     int? defaultCategoryId,

@@ -234,6 +234,17 @@ class LocalStorageService {
     await _saveFlashcards(cards.where((c) => c.id != id).toList());
   }
 
+  Future<void> deleteCategory(int categoryId) async {
+    final categories = await fetchCategories();
+    final cards = await fetchFlashcards();
+    await _saveCategories(
+      categories.where((c) => c.id != categoryId).toList(),
+    );
+    await _saveFlashcards(
+      cards.where((c) => c.categoryId != categoryId).toList(),
+    );
+  }
+
   Future<List<FlashcardItem>> importTxt({
     required String content,
     int? defaultCategoryId,
